@@ -1,0 +1,156 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ededed;
+  --safemoon-dark: #27233f;
+  --safemoon-light: #00ffff;
+  --safemoon-alt: #0098ea;
+  --safemoon-base: #2b81eb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-safemoon-dark: #27233f;
+  --color-safemoon-light: #00ffff;
+  --color-safemoon-alt: #0098ea;
+  --color-safemoon-base: #2b81eb;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+body {
+  background-color: #000000;
+  color: var(--foreground);
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1c1c1c;
+}
+::-webkit-scrollbar-thumb {
+  background: #343434;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7b7b7b;
+}
+
+.space-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -5;
+  pointer-events: none;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+}
+
+.star {
+  position: absolute;
+  background-color: #fff;
+  border-radius: 50%;
+}
+
+.moon {
+  position: absolute;
+  top: 8%;
+  right: 5%;
+  width: 80px;
+  height: 80px;
+  background-color: #f9f9f9;
+  border-radius: 50%;
+  box-shadow: 0 0 30px 10px rgba(249, 249, 249, 0.35);
+  z-index: -3;
+}
+
+@media (min-width: 768px) {
+  .moon {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+.nfton-scope .glass {
+  border-radius: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.nfton-scope .gradient-text {
+  background: linear-gradient(135deg, #00ffff 0%, #0098ea 50%, #2b81eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes launchpad-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nfton-scope .launchpad-fade-in {
+  animation: launchpad-fade-in-up 0.55s ease-out forwards;
+}
+
+.nfton-scope .input-field {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background-color: rgb(255 255 255 / 0.1);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: white;
+  outline: none;
+}
+
+.nfton-scope .input-field::placeholder {
+  color: rgb(156 163 175);
+}
+
+.nfton-scope .input-field:focus {
+  box-shadow: 0 0 0 2px rgb(0 152 234 / 0.5);
+}
+
+.nfton-scope .btn-primary {
+  border-radius: 1rem;
+  padding: 0.875rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--safemoon-dark);
+  background-color: white;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.nfton-scope .btn-primary:hover:not(:disabled) {
+  color: white;
+  background-color: rgb(255 255 255 / 0.2);
+}
+
+.nfton-scope .btn-secondary {
+  border-radius: 1rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+  background-color: rgb(0 152 234 / 0.85);
+  transition: background-color 0.2s;
+}
+
+.nfton-scope .btn-secondary:hover {
+  background-color: rgb(0 152 234);
+}
